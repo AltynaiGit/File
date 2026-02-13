@@ -1,7 +1,21 @@
 package org.example;
 
-public class Main {
-    static void main() {
+import java.io.File;
+import java.io.IOException;
 
+public class Main {
+    public static void main(String[] args) throws IOException {
+        File file = new File("C:\\Users\\Elite X2\\Downloads\\TextDocument.txt");
+
+        if (!file.exists()) {
+            file.createNewFile();
+            System.out.println("Создан новый файл: " + file.getName());
+        }else {
+            System.out.println("Файл существует: " + file.getName());
+        }
+
+        System.out.println("Существует: " + file.exists());
+        System.out.println("Имя файла: " + file.getName());
+        System.out.println("Абсолютный путь: " + file.getAbsolutePath());
     }
 }
